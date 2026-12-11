@@ -57,7 +57,7 @@
               # Keep the minimum compiler explicit while following the current stable channel.
               rustVersions = {
                 msrv = "1.85.1";
-                semver = "1.92.0";
+                semver = "1.93.0";
                 stable = "1.99.1";
               };
 
@@ -109,9 +109,14 @@
                 check-cargo-semver = pkgs.writeNushellApplication {
                   name = "check-cargo-semver";
                   runtimeInputs = [
-                    # cargo-semver-checks needs rustc >= 1.91 and supports rustdoc formats v56 and v57.
+                    # cargo-semver-checks 0.51 requires rustc >= 1.93; stay on the
+                    # oldest toolchain that satisfies it so its rustdoc format
+                    # stays within what the checker understands.
                     rustToolchains.semver
                     pkgs.cargo-semver-checks
+                    # Building rustdoc for the crate links dependency build
+                    # scripts, which needs a C compiler in PATH.
+                    pkgs.stdenv.cc
                   ];
                   text = ''
                     def main [...args: string] {
@@ -122,7 +127,11 @@
                 # Validate packageability without releasing; --allow-dirty supports local iteration.
                 check-cargo-publish = pkgs.writeNushellApplication {
                   name = "check-cargo-publish";
-                  runtimeInputs = [ rustToolchains.stable ];
+                  runtimeInputs = [
+                    rustToolchains.stable
+                    # `cargo publish --dry-run` verifies the package by building it.
+                    pkgs.stdenv.cc
+                  ];
                   text = ''
                     def main [...args: string] {
                       ^cargo publish --workspace --dry-run --allow-dirty ...$args
