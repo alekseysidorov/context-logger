@@ -131,7 +131,7 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 
 [[package]]
 name = "context-logger"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "chrono",
  "context-logger-derive",
@@ -151,10 +151,10 @@ dependencies = [
 
 [[package]]
 name = "context-logger-derive"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "context-logger",
- "manyhow 0.14.1",
+ "manyhow",
  "pretty_assertions",
  "proc-macro-crate",
  "proc-macro2",
@@ -308,24 +308,24 @@ dependencies = [
 
 [[package]]
 name = "include-utils"
-version = "0.2.4"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "431d3c09de1082802cc229e78a515e4f46be80c7ac31eda029afa32e1518cebf"
+checksum = "3aaaa63b1f8d1281ef0ac52805b0eb9a3d455905adee1293a180d08df7ed0aa4"
 dependencies = [
  "include-utils-macro",
 ]
 
 [[package]]
 name = "include-utils-macro"
-version = "0.2.4"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a2c76d2506581ed9ead2afacb6b8164e4cac323427fd67102b59225d35b49cb"
+checksum = "24ea553f686d669b5ee13aa867a5927969ae799b2b426bb56629e3bb50dd6a67"
 dependencies = [
  "itertools",
- "manyhow 0.11.4",
+ "manyhow",
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -346,9 +346,9 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "itertools"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186"
+checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
 dependencies = [
  "either",
 ]
@@ -432,37 +432,14 @@ dependencies = [
 
 [[package]]
 name = "manyhow"
-version = "0.11.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
-dependencies = [
- "manyhow-macros 0.11.4",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "manyhow"
 version = "0.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1704b073316272a6785b70599f91f73b49022c2e290b065591ee6b9109ed8c7"
 dependencies = [
- "manyhow-macros 0.14.1",
+ "manyhow-macros",
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "manyhow-macros"
-version = "0.11.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
-dependencies = [
- "proc-macro-utils",
- "proc-macro2",
- "quote",
 ]
 
 [[package]]
