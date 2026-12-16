@@ -120,6 +120,8 @@
                   ];
                   text = ''
                     def main [...args: string] {
+                      # Remove rustdoc artifacts from previous toolchain/check runs.
+                      ^cargo clean
                       ^cargo semver-checks --workspace ...$args
                     }
                   '';
