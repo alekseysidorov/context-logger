@@ -8,7 +8,9 @@ and this project adheres to
 
 ## [Unreleased]
 
-- No changes yet.
+### Changed
+
+- Raised the minimum supported Rust version (MSRV) to 1.92.
 
 ## [0.2.2] - 2026.11.16
 

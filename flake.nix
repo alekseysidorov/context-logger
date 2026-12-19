@@ -30,11 +30,6 @@
     inputs.flake-parts.lib.mkFlake
       {
         inherit inputs;
-        # The hook module currently resolves pkgs from these two provider values.
-        specialArgs.localInputs = {
-          inherit (inputs) nixpkgs;
-          self = inputs.nix-devtools;
-        };
       }
       (
         { ... }:
@@ -56,9 +51,9 @@
 
               # Keep the minimum compiler explicit while following the current stable channel.
               rustVersions = {
-                msrv = "1.85.1";
+                msrv = "1.92.0";
                 semver = "1.93.0";
-                stable = "1.99.1";
+                stable = "1.100.1";
               };
 
               # Checks use MSRV; development follows stable, and nightly covers docs.rs plus formatting.
@@ -120,6 +115,8 @@
                   ];
                   text = ''
                     def main [...args: string] {
+                      # Remove rustdoc artifacts from previous toolchain/check runs.
+                      ^cargo clean
                       ^cargo semver-checks --workspace ...$args
                     }
                   '';
@@ -152,7 +149,7 @@
 
                   inherit src;
                   cargoVendorDir = rustDevNightly.craneLib.vendorCargoDeps { inherit src; };
-                  cargoDocExtraArgs = "--package context-logger --lib --all-features --offline -Zrustdoc-scrape-examples";
+                  cargoDocExtraArgs = "--package context-logger --lib --all-features --offline --no-deps -Zrustdoc-scrape-examples";
                   env = {
                     DOCS_RS = "1";
                     # `-Zrustdoc-map` is a docs.rs runner flag and is rejected by current nightly rustdoc.
