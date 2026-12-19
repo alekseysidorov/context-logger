@@ -23,24 +23,24 @@ default = ["derive"]
 derive = ["dep:context-logger-derive"]
 
 [dependencies]
-context-logger-derive = { workspace = true, optional = true }
-
 erased-serde.workspace = true
 include-utils.workspace = true
-log.workspace = true
+log = { workspace = true, features = ["kv_serde"] }
 pin-project.workspace = true
-serde.workspace = true
+serde = { workspace = true, features = ["derive"] }
+
+context-logger-derive = { path = "../context-logger-derive", version = "0.2.3", optional = true }
 
 [dev-dependencies]
 chrono.workspace = true
-env_logger.workspace = true
+env_logger = { workspace = true, features = ["kv"] }
 futures-util.workspace = true
 pretty_assertions.workspace = true
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 static_assertions.workspace = true
 structured-logger.workspace = true
-tokio.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
 
 [lints]
 workspace = true
