@@ -14,25 +14,24 @@ name = "context-logger"
 
 [workspace.dependencies]
 chrono = "0.4"
-context-logger-derive = { path = "crates/context-logger-derive", version = "0.2.3" }
-env_logger = { version = "0.11", features = ["kv"] }
+env_logger = "0.11"
 erased-serde = "0.4"
 futures-util = "0.3"
 include-utils = "0.2"
-log = { version = "0.4", features = ["kv_serde"] }
+log = "0.4"
 manyhow = "0.14"
 pin-project = "1"
 pretty_assertions = "1.4"
 proc-macro-crate = "3"
 proc-macro2 = "1"
 quote = "1"
-serde = { version = "1", features = ["derive"] }
+serde = "1"
 serde_json = "1.0"
 static_assertions = "1"
-structured-logger = { version = "1.0" }
-strum = { version = "0.28", features = ["derive"] }
-syn = { version = "3", features = ["full", "extra-traits"] }
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+structured-logger = "1.0"
+strum = "0.28"
+syn = "3"
+tokio = "1"
 trybuild = "1"
 
 [workspace.lints.clippy]

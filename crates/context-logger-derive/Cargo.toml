@@ -16,14 +16,14 @@ manyhow.workspace = true
 proc-macro-crate.workspace = true
 proc-macro2.workspace = true
 quote.workspace = true
-strum.workspace = true
-syn.workspace = true
+strum = { workspace = true, features = ["derive"] }
+syn = { workspace = true, features = ["full", "extra-traits"] }
 
 [dev-dependencies]
-context-logger = { path = "../context-logger" }
-
 pretty_assertions.workspace = true
 trybuild.workspace = true
+
+context-logger = { path = "../context-logger" }
 
 [lints]
 workspace = true
