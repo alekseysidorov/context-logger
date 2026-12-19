@@ -25,21 +25,21 @@ derive = ["dep:context-logger-derive"]
 [dependencies]
 context-logger-derive = { workspace = true, optional = true }
 
-erased-serde = "0.4.10"
-include-utils = "0.2.4"
+erased-serde.workspace = true
+include-utils.workspace = true
 log.workspace = true
-pin-project = "1"
-serde = "1"
+pin-project.workspace = true
+serde.workspace = true
 
 [dev-dependencies]
-chrono = "0.4"
+chrono.workspace = true
 env_logger.workspace = true
-futures-util = "0.3"
-pretty_assertions = "1.4"
-serde = { version = "1", features = ["derive"] }
+futures-util.workspace = true
+pretty_assertions.workspace = true
+serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
-static_assertions = "1"
-structured-logger = { version = "1.0" }
+static_assertions.workspace = true
+structured-logger.workspace = true
 tokio.workspace = true
 
 [lints]
