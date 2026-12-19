@@ -21,6 +21,7 @@ syn.workspace = true
 
 [dev-dependencies]
 context-logger = { path = "../context-logger" }
+
 pretty_assertions.workspace = true
 trybuild.workspace = true
 
